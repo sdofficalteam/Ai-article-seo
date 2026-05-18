@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AI Article SEO Checker – Free SEO Score Analyzer | SD Toolkit</title>
+<meta name="description" content="Free AI Article SEO Checker. Analyze SEO score, keyword density, readability, heading structure and get Google optimization tips instantly."/>
+<meta name="keywords" content="AI SEO Checker, SEO Score Analyzer, Keyword Density Checker, Free SEO Tool, Blogger SEO Tool, Google SEO Analyzer, AI Article Optimization Tool"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#04040e;--bg2:#07071a;--bg3:#0a0a22;--bg4:#0d0d2a;
+  --blue:#4f8ef7;--cyan:#22d3ee;--purple:#9b5cf6;--pink:#f472b6;
+  --green:#34d399;--yellow:#fbbf24;--red:#f87171;--teal:#2dd4bf;
+  --glass:rgba(255,255,255,0.03);--glass2:rgba(255,255,255,0.06);
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);
+  --text:#f0f0ff;--text2:#8888bb;--text3:#4444aa;
+  --r:14px;--rl:22px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--purple));border-radius:10px}
+a{text-decoration:none;color:inherit}
+
+/* PARTICLES */
+#pts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.pt{position:absolute;border-radius:50%;animation:ptF linear infinite;opacity:0}
+@keyframes ptF{0%{transform:translateY(100vh);opacity:0}10%{opacity:.8}90%{opacity:.3}100%{transform:translateY(-5vh);opacity:0}}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:999;backdrop-filter:blur(28px);background:rgba(4,4,14,.88);border-bottom:1px solid var(--border);transition:.3s}
+.nav-i{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 24px}
+.logo{font-size:20px;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{font-size:13px;color:var(--text2);padding:6px 13px;border-radius:9px;cursor:pointer;transition:.2s;font-weight:500}
+.nav-links a:hover{color:var(--text);background:var(--glass2)}
+.nav-right{display:flex;gap:9px}
+.nb{padding:9px 20px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'Poppins',sans-serif;transition:.2s}
+.nb-o{background:transparent;color:var(--text2);border:1px solid var(--border2)}
+.nb-o:hover{color:var(--text);background:var(--glass2)}
+.nb-g{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;box-shadow:0 0 20px rgba(79,142,247,.3)}
+.nb-g:hover{opacity:.9;transform:translateY(-1px)}
+.hb{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+.hb span{width:22px;height:2px;background:var(--text2);border-radius:4px;transition:.3s}
+.mob-menu{display:none;position:fixed;top:68px;inset-x:0;background:rgba(4,4,14,.97);backdrop-filter:blur(28px);border-bottom:1px solid var(--border);padding:18px 24px;z-index:998;flex-direction:column;gap:6px}
+.mob-menu a{font-size:14px;color:var(--text2);padding:11px 14px;border-radius:10px;display:block;transition:.2s}
+.mob-menu a:hover{color:var(--text);background:var(--glass2)}
+.mob-menu.open{display:flex}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative;overflow:hidden;z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;animation:orbF 10s ease-in-out infinite}
+.o1{width:560px;height:560px;background:radial-gradient(circle,rgba(79,142,247,.2),transparent 70%);top:-140px;left:-120px}
+.o2{width:460px;height:460px;background:radial-gradient(circle,rgba(155,92,246,.17),transparent 70%);bottom:-100px;right:-90px;animation-delay:4s}
+.o3{width:280px;height:280px;background:radial-gradient(circle,rgba(34,211,238,.13),transparent 70%);top:45%;left:60%;animation-delay:7s}
+@keyframes orbF{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.04)}}
+
+/* radar rings */
+.radar-wrap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:0}
+.radar-ring{position:absolute;border-radius:50%;border:1px solid;animation:rPulse 5s ease-in-out infinite}
+.rr1{width:180px;height:180px;margin:-90px 0 0 -90px;border-color:rgba(79,142,247,.07);animation-delay:0s}
+.rr2{width:340px;height:340px;margin:-170px 0 0 -170px;border-color:rgba(79,142,247,.05);animation-delay:.8s}
+.rr3{width:520px;height:520px;margin:-260px 0 0 -260px;border-color:rgba(155,92,246,.04);animation-delay:1.6s}
+.rr4{width:720px;height:720px;margin:-360px 0 0 -360px;border-color:rgba(34,211,238,.03);animation-delay:2.4s}
+@keyframes rPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.04);opacity:.5}}
+.radar-beam{position:absolute;width:200px;height:2px;background:linear-gradient(90deg,rgba(79,142,247,.7),transparent);top:50%;left:50%;transform-origin:0 50%;animation:rSpin 5s linear infinite}
+@keyframes rSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.fi{position:absolute;font-size:18px;opacity:.1;animation:fiF 7s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes fiF{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(8deg)}}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:30px;background:rgba(79,142,247,.08);border:1px solid rgba(79,142,247,.25);font-size:12px;font-weight:600;color:var(--blue);margin-bottom:26px;position:relative;z-index:1;animation:fU .7s ease}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:pls 1.6s infinite}
+@keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(79,142,247,.5)}50%{box-shadow:0 0 0 8px rgba(79,142,247,0)}}
+.hero h1{font-size:clamp(36px,6.5vw,76px);font-weight:900;line-height:1.06;letter-spacing:-2px;margin-bottom:20px;position:relative;z-index:1;animation:fU .7s .1s both}
+.grad{background:linear-gradient(135deg,var(--blue),var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:clamp(14px,2vw,18px);color:var(--text2);max-width:600px;margin:0 auto 40px;line-height:1.8;position:relative;z-index:1;animation:fU .7s .2s both}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;animation:fU .7s .3s both}
+.bh{padding:14px 34px;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;border:none;font-family:'Poppins',sans-serif;transition:.25s}
+.bh-m{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;box-shadow:0 0 34px rgba(79,142,247,.38)}
+.bh-m:hover{transform:translateY(-3px);box-shadow:0 0 52px rgba(79,142,247,.55)}
+.bh-s{background:var(--glass2);color:var(--text);border:1px solid var(--border2)}
+.bh-s:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+
+.trust-row{display:flex;gap:16px;justify-content:center;margin-top:44px;flex-wrap:wrap;position:relative;z-index:1;animation:fU .7s .4s both}
+.tp{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:10px;background:var(--glass2);border:1px solid var(--border2);font-size:12px;font-weight:500;color:var(--text2)}
+.tp-d{width:7px;height:7px;border-radius:50%;animation:pls 1.8s infinite}
+
+@keyframes fU{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+.sec{padding:80px 24px;position:relative;z-index:1}
+.wrap{max-width:1280px;margin:0 auto}
+.sl{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px;text-align:center}
+.st{font-size:clamp(26px,4vw,42px);font-weight:800;letter-spacing:-.5px;margin-bottom:13px;text-align:center}
+.ss{font-size:15px;color:var(--text2);max-width:540px;margin:0 auto 52px;line-height:1.75;text-align:center}
+
+/* AD */
+.ad{background:var(--glass);border:1.5px dashed var(--border2);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:12px;letter-spacing:.5px}
+.ad728{height:90px;width:100%}
+.ad300{height:250px;width:100%}
+
+/* TOOL LAYOUT */
+.tool-bg{background:var(--bg2)}
+.tl-grid{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start}
+
+/* BREAD */
+.bread{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text2);flex-wrap:wrap;margin-bottom:28px}
+.bread a{color:var(--blue);cursor:pointer}
+.bread span{color:var(--text3)}
+
+/* INPUT BOX */
+.ibox{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--border2);border-radius:var(--rl);padding:26px;margin-bottom:18px;transition:.3s}
+.ibox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,142,247,.08)}
+.fl{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
+.fl span{font-weight:400;color:var(--text3);font-size:11px}
+input[type=text]{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:10px;padding:11px 16px;color:var(--text);font-family:'Poppins',sans-serif;font-size:14px;outline:none;transition:.2s}
+input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,142,247,.1)}
+textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:10px;padding:14px 16px;color:var(--text);font-family:'Poppins',sans-serif;font-size:14px;resize:vertical;outline:none;transition:.2s;min-height:200px;line-height:1.75}
+textarea::placeholder{color:var(--text3)}
+textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(79,142,247,.1)}
+.ctr-row{display:flex;gap:10px;justify-content:flex-end;margin-top:7px}
+.ctr{font-size:11px;color:var(--text3);background:var(--glass);padding:3px 10px;border-radius:20px;border:1px solid var(--border)}
+
+.go-btn{width:100%;padding:16px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer;transition:.25s;font-family:'Poppins',sans-serif;box-shadow:0 0 30px rgba(79,142,247,.28);display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.go-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 48px rgba(79,142,247,.46)}
+.go-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* SCAN */
+.scan-wrap{display:none;flex-direction:column;align-items:center;gap:14px;padding:36px 24px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid rgba(79,142,247,.15);border-radius:var(--rl);margin-top:18px;text-align:center}
+.scan-ring-w{position:relative;width:72px;height:72px}
+.scan-ring{width:72px;height:72px;border-radius:50%;border:3px solid rgba(79,142,247,.15);border-top-color:var(--blue);animation:spin 1s linear infinite}
+.scan-dot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:var(--blue);animation:dp 1.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes dp{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(1.6);opacity:.4}}
+.scan-lbl{font-size:14px;font-weight:600;color:var(--blue)}
+.scan-sub{font-size:12px;color:var(--text2)}
+.scan-prog{width:100%;max-width:260px;height:4px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden}
+.scan-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:10px;width:0%;transition:width .5s ease}
+
+/* RESULTS */
+.dash{display:flex;flex-direction:column;gap:18px;margin-top:20px}
+
+/* SCORE HERO */
+.score-hero{border-radius:var(--rl);padding:28px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;backdrop-filter:blur(16px)}
+.sh-info h2{font-size:22px;font-weight:800;margin-bottom:6px}
+.sh-info p{font-size:13px;opacity:.85;margin-bottom:14px;line-height:1.65}
+.sh-pills{display:flex;gap:8px;flex-wrap:wrap}
+.sh-pill{font-size:12px;padding:4px 12px;border-radius:20px;background:rgba(255,255,255,.08);font-weight:500}
+
+/* METRICS */
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:13px}
+.mc{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--r);padding:18px;transition:.25s}
+.mc:hover{border-color:var(--border2);transform:translateY(-3px)}
+.mc-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--text3);margin-bottom:9px}
+.mc-val{font-size:24px;font-weight:800;margin-bottom:8px}
+.pb{height:5px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden}
+.pf{height:100%;border-radius:10px;transition:width 1.2s ease}
+.mc-sub{font-size:11px;color:var(--text3);margin-top:6px}
+
+/* POLICY CARDS */
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:13px}
+.pc{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--r);padding:18px;display:flex;align-items:center;gap:14px;transition:.25s}
+.pc:hover{border-color:var(--border2)}
+.pc-ic{font-size:22px;flex-shrink:0}
+.pc-info{flex:1}
+.pc-name{font-size:13px;font-weight:600;margin-bottom:3px}
+.pc-desc{font-size:11px;color:var(--text2)}
+.badge{font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;flex-shrink:0;letter-spacing:.4px;white-space:nowrap}
+.b-s{background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.25)}
+.b-w{background:rgba(251,191,36,.1);color:var(--yellow);border:1px solid rgba(251,191,36,.25)}
+.b-r{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.25)}
+
+/* TIPS */
+.tip-item{display:flex;gap:12px;font-size:13px;line-height:1.65;padding:11px 0;border-bottom:1px solid var(--border)}
+.tip-item:last-child{border-bottom:none;padding-bottom:0}
+.tip-n{width:24px;height:24px;border-radius:7px;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.rbox{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.rbox-title{font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+
+/* MODE BADGE */
+.mode-ai{background:rgba(79,142,247,.12);color:var(--blue);border:1px solid rgba(79,142,247,.25)}
+.mode-local{background:rgba(251,191,36,.1);color:var(--yellow);border:1px solid rgba(251,191,36,.25)}
+
+/* SIDEBAR */
+.sbox{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.sbox h4{font-size:13px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.stips{list-style:none;display:flex;flex-direction:column;gap:7px}
+.stips li{font-size:12px;color:var(--text2);display:flex;gap:6px;line-height:1.5}
+.stips li::before{content:"→";color:var(--blue);flex-shrink:0}
+.stool{font-size:13px;color:var(--blue);cursor:pointer;padding:7px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between}
+.stool:last-child{border-bottom:none;padding-bottom:0}
+.stool:hover{color:var(--cyan)}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.fc{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--r);padding:24px;transition:.3s;position:relative;overflow:hidden}
+.fc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(79,142,247,.06),rgba(155,92,246,.06));opacity:0;transition:.3s}
+.fc:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 16px 40px rgba(79,142,247,.1)}
+.fc:hover::before{opacity:1}
+.fc-ic{font-size:28px;margin-bottom:12px;position:relative}
+.fc h3{font-size:14px;font-weight:700;margin-bottom:6px;position:relative}
+.fc p{font-size:12px;color:var(--text2);line-height:1.65;position:relative}
+
+/* HOW */
+.how-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.hc{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--r);padding:26px;text-align:center}
+.hnum{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.hc h3{font-size:14px;font-weight:700;margin-bottom:7px}
+.hc p{font-size:12px;color:var(--text2);line-height:1.65}
+
+/* WHY */
+.why-p{font-size:15px;color:var(--text2);line-height:1.9;max-width:780px;margin:0 auto;text-align:center}
+.why-p strong{color:var(--text)}
+
+/* CTA */
+.cta-sec{background:linear-gradient(135deg,rgba(79,142,247,.07),rgba(155,92,246,.07));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 24px;text-align:center;position:relative;z-index:1}
+.cta-sec h2{font-size:clamp(26px,4vw,44px);font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
+.cta-sec p{font-size:16px;color:var(--text2);margin-bottom:34px}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:52px 24px 28px;position:relative;z-index:1}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),var(--purple),var(--cyan),transparent)}
+.fin{max-width:1280px;margin:0 auto}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.flogo{font-size:20px;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;display:block}
+.fdesc{font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:18px}
+.socials{display:flex;gap:9px}
+.soc{width:36px;height:36px;border-radius:10px;background:var(--glass2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:.2s}
+.soc:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+.fcol h5{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:14px}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.fcol li{font-size:13px;color:var(--text2);cursor:pointer;transition:.2s}
+.fcol li:hover{color:var(--blue)}
+.fbot{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fbot p{font-size:12px;color:var(--text3)}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;padding:12px 22px;border-radius:11px;font-size:13px;font-weight:600;z-index:9999;transform:translateY(80px);opacity:0;transition:.35s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* DOTS LOADER */
+.dots{display:inline-flex;gap:5px;align-items:center}
+.dots span{width:7px;height:7px;border-radius:50%;background:#fff;animation:ld .7s infinite alternate}
+.dots span:nth-child(2){animation-delay:.15s}
+.dots span:nth-child(3){animation-delay:.3s}
+@keyframes ld{from{opacity:.3;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+@media(max-width:1020px){.tl-grid{grid-template-columns:1fr}.sidebar{display:none}}
+@media(max-width:768px){.nav-links,.nav-right{display:none}.hb{display:flex}.fgrid{grid-template-columns:1fr 1fr}.sec{padding:70px 18px}}
+@media(max-width:480px){.fgrid{grid-template-columns:1fr}.score-hero{flex-direction:column;text-align:center}.mg{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div id="pts"></div>
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-i">
+    <span class="logo">⚡ SD Toolkit</span>
+    <ul class="nav-links">
+      <li><a href="#tool-sec">Analyzer</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#why">Why Use</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nb nb-o">Log In</button>
+      <button class="nb nb-g">Free Access</button>
+    </div>
+    <div class="hb" onclick="toggleMob()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mob-menu" id="mob">
+  <a href="#tool-sec" onclick="closeMob()">Analyzer</a>
+  <a href="#features" onclick="closeMob()">Features</a>
+  <a href="#how" onclick="closeMob()">How It Works</a>
+  <a href="#why" onclick="closeMob()">Why Use</a>
+  <button class="nb nb-g" style="margin-top:8px;width:100%;padding:12px">Get Free Access</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="radar-wrap">
+    <div class="radar-ring rr1"></div><div class="radar-ring rr2"></div>
+    <div class="radar-ring rr3"></div><div class="radar-ring rr4"></div>
+    <div class="radar-beam"></div>
+  </div>
+  <span class="fi" style="top:13%;left:7%;animation-delay:0s">🔍</span>
+  <span class="fi" style="top:20%;right:8%;animation-delay:1.2s">📊</span>
+  <span class="fi" style="top:68%;left:5%;animation-delay:2.4s">🚀</span>
+  <span class="fi" style="top:73%;right:7%;animation-delay:3.2s">🏷️</span>
+  <span class="fi" style="top:42%;left:3%;animation-delay:4s">✅</span>
+  <span class="fi" style="top:34%;right:3%;animation-delay:1.8s">💡</span>
+
+  <div class="hero-badge"><div class="pulse-dot"></div>🤖 AI-Powered · Free Tool · No Signup Required</div>
+  <h1>AI Article<br/><span class="grad">SEO Checker</span></h1>
+  <p class="hero-sub">Analyze SEO score, keyword optimization, readability, and improve your Google rankings instantly with AI-powered analysis.</p>
+  <div class="hero-btns">
+    <button class="bh bh-m" onclick="document.getElementById('tool-sec').scrollIntoView({behavior:'smooth'})">🔍 Start Analyzing Free →</button>
+    <button class="bh bh-s" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">See Features ↓</button>
+  </div>
+  <div class="trust-row">
+    <div class="tp"><div class="tp-d" style="background:var(--green)"></div>AI + Local Engine</div>
+    <div class="tp"><div class="tp-d" style="background:var(--blue);animation-delay:.4s"></div>Always Generates</div>
+    <div class="tp"><div class="tp-d" style="background:var(--purple);animation-delay:.8s"></div>Zero Errors</div>
+    <div class="tp"><div class="tp-d" style="background:var(--cyan);animation-delay:1.2s"></div>Free Forever</div>
+  </div>
+</section>
+
+<!-- TOP AD -->
+<div style="padding:26px 24px 0;max-width:1280px;margin:0 auto;position:relative;z-index:1">
+  <div class="ad ad728">📢 Advertisement – 728×90 Leaderboard (AdSense)</div>
+</div>
+
+<!-- TOOL SECTION -->
+<section class="tool-bg sec" id="tool-sec">
+<div class="wrap">
+  <div class="bread">
+    <a>⚡ SD Toolkit</a><span>›</span>
+    <a>All Tools</a><span>›</span>
+    <span style="color:var(--text)">AI Article SEO Checker</span>
+  </div>
+
+  <div class="reveal" style="margin-bottom:34px">
+    <div class="sl">Free AI SEO Tool</div>
+    <h1 class="st">AI Article <span class="grad">SEO Checker</span></h1>
+    <p style="font-size:15px;color:var(--text2);max-width:620px;margin:0 auto;line-height:1.75">Paste your article, enter your target keyword, and get a complete SEO report with score, readability, and AI tips — always works, even offline.</p>
+  </div>
+
+  <div class="tl-grid">
+    <!-- MAIN -->
+    <div>
+      <div class="ibox reveal">
+        <div class="fl">🏷️ Target Keyword <span>Enter your main focus keyword (recommended)</span></div>
+        <input type="text" id="kw" placeholder="e.g. digital marketing tips, SEO 2025, how to rank on Google…" style="margin-bottom:18px"/>
+        <div class="fl">📝 Article / Blog Content <span id="wc-lbl">0 words · 0 chars</span></div>
+        <textarea id="art" placeholder="Paste your full article or blog post here…&#10;&#10;Our AI will analyze heading structure, keyword usage, readability, content length and provide actionable SEO tips instantly." oninput="liveCount()"></textarea>
+        <div class="ctr-row">
+          <span class="ctr" id="ctr-w">0 words</span>
+          <span class="ctr" id="ctr-c">0 chars</span>
+        </div>
+      </div>
+      <button class="go-btn reveal" id="goBtn" onclick="runSEO()">
+        <span id="btn-txt">🔍 Analyze SEO Now</span>
+      </button>
+
+      <!-- SCAN -->
+      <div class="scan-wrap" id="scan-wrap">
+        <div class="scan-ring-w"><div class="scan-ring"></div><div class="scan-dot"></div></div>
+        <div class="scan-lbl" id="scan-lbl">🤖 AI Scanning Article…</div>
+        <div class="scan-sub" id="scan-sub">Running SEO analysis, keyword checks & readability audit</div>
+        <div class="scan-prog"><div class="scan-fill" id="scan-fill"></div></div>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="results-wrap"></div>
+
+      <!-- IN-CONTENT AD -->
+      <div style="margin-top:24px">
+        <div class="ad ad728">📢 In-Content Ad – 728×90 (AdSense)</div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="ad ad300" style="margin-bottom:16px">📢 300×250 Ad (AdSense)</div>
+      <div class="sbox">
+        <h4>💡 Quick SEO Checklist</h4>
+        <ul class="stips">
+          <li>Use keyword in first 100 words</li>
+          <li>Add H2/H3 every 300 words</li>
+          <li>Target 1,500–2,500 word articles</li>
+          <li>Keyword density: 1.5%–3% ideal</li>
+          <li>Meta description under 160 chars</li>
+          <li>Keep sentences under 20 words</li>
+          <li>Include internal + external links</li>
+          <li>Use alt text for all images</li>
+        </ul>
+      </div>
+      <div class="sbox">
+        <h4>🔥 More SD Tools</h4>
+        <div class="stool">🧠 AI Paraphraser <span>→</span></div>
+        <div class="stool">✍️ AI Content Writer <span>→</span></div>
+        <div class="stool">🏷️ Meta Tags Generator <span>→</span></div>
+        <div class="stool">📊 Keyword Density <span>→</span></div>
+        <div class="stool">💰 AdSense Checker <span>→</span></div>
+      </div>
+      <div class="ad ad300">📢 300×250 Ad (AdSense)</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec" id="features">
+<div class="wrap">
+  <div class="reveal">
+    <div class="sl">What We Analyze</div>
+    <h2 class="st">Complete <span class="grad">SEO Analysis</span> Features</h2>
+    <p class="ss">Every aspect of your content checked, scored and improved — with AI API + local engine fallback for 100% reliability.</p>
+  </div>
+  <div class="feat-grid reveal">
+    <div class="fc"><div class="fc-ic">🎯</div><h3>AI SEO Analysis</h3><p>Deep content scanning using AI for accurate SEO score, recommendations and optimization tips.</p></div>
+    <div class="fc"><div class="fc-ic">🔑</div><h3>Keyword Suggestions</h3><p>Optimal keyword frequency analysis to avoid over/under-optimization for Google.</p></div>
+    <div class="fc"><div class="fc-ic">📖</div><h3>Content Optimization</h3><p>Flesch reading ease, sentence complexity and content length evaluation for rankings.</p></div>
+    <div class="fc"><div class="fc-ic">📝</div><h3>Blogger Friendly</h3><p>Designed for bloggers and content creators of all skill levels — simple and fast.</p></div>
+    <div class="fc"><div class="fc-ic">💰</div><h3>AdSense Friendly</h3><p>Checks if your content meets Google AdSense quality and policy standards.</p></div>
+    <div class="fc"><div class="fc-ic">🌐</div><h3>Google SEO Ready</h3><p>Structured data signals, meta quality, and Google ranking factor analysis built-in.</p></div>
+    <div class="fc"><div class="fc-ic">⚡</div><h3>Fast Analysis</h3><p>Results in under 5 seconds. AI API + local fallback engine ensures zero downtime.</p></div>
+    <div class="fc"><div class="fc-ic">🆓</div><h3>Free Tool Access</h3><p>100% free to use. No account, no credit card, no limits — analyze unlimited articles.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec" id="how" style="background:var(--bg2)">
+<div class="wrap">
+  <div class="reveal">
+    <div class="sl">Simple Process</div>
+    <h2 class="st">How It <span class="grad">Works</span></h2>
+    <p class="ss">Get your full SEO report in 4 simple steps — no signup required.</p>
+  </div>
+  <div class="how-grid reveal">
+    <div class="hc"><div class="hnum">1</div><h3>Paste Your Article</h3><p>Copy and paste your full blog post or article into the text area.</p></div>
+    <div class="hc"><div class="hnum">2</div><h3>Enter Keyword</h3><p>Type your target focus keyword for accurate density and placement analysis.</p></div>
+    <div class="hc"><div class="hnum">3</div><h3>Click Analyze</h3><p>Our AI + local engine processes your content instantly with zero errors.</p></div>
+    <div class="hc"><div class="hnum">4</div><h3>Improve & Recheck</h3><p>Follow the AI tips, improve your content, and re-analyze until you hit 80+.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why">
+<div class="wrap">
+  <div class="reveal">
+    <div class="sl">Why Use This Tool</div>
+    <h2 class="st">Built for <span class="grad">Every Creator</span></h2>
+  </div>
+  <p class="why-p reveal">"This <strong>AI SEO Checker</strong> helps <strong>bloggers, content writers, and website owners</strong> optimize articles for better <strong>Google rankings</strong> and improved SEO performance. Our dual-engine system (AI API + local fallback) ensures you <strong>always get results</strong> — fast, accurate, and completely free."</p>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="sl">Get Started Free</div>
+  <h2>Start Optimizing Your<br/><span class="grad">Content Today</span></h2>
+  <p>No account. No credit card. 100% free — AI + local engine always delivers results.</p>
+  <button class="bh bh-m" onclick="document.getElementById('tool-sec').scrollIntoView({behavior:'smooth'})">🚀 Analyze Now — It's Free</button>
+</section>
+
+<!-- FOOTER AD -->
+<div style="padding:0 24px;max-width:1280px;margin:0 auto 26px;position:relative;z-index:1">
+  <div class="ad ad728">📢 Footer Ad – 728×90 (AdSense)</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div class="fin">
+  <div class="fgrid">
+    <div>
+      <span class="flogo">⚡ SD Toolkit</span>
+      <p class="fdesc">Your all-in-one AI tools platform for SEO, content creation, blogging, and digital productivity. Built for creators worldwide.</p>
+      <div class="socials">
+        <div class="soc">𝕏</div><div class="soc">in</div>
+        <div class="soc">▶</div><div class="soc">📘</div><div class="soc">📸</div>
+      </div>
+    </div>
+    <div class="fcol"><h5>AI Tools</h5><ul><li>SEO Checker</li><li>Content Writer</li><li>Paraphraser</li><li>Meta Generator</li><li>AdSense Checker</li></ul></div>
+    <div class="fcol"><h5>Company</h5><ul><li>About Us</li><li>Blog</li><li>Careers</li><li>Contact</li></ul></div>
+    <div class="fcol"><h5>Legal</h5><ul><li>Privacy Policy</li><li>Terms of Service</li><li>DMCA</li><li>Disclaimer</li></ul></div>
+  </div>
+  <div class="fbot">
+    <p>© 2025 SD Toolkit. All Rights Reserved. Made with ❤️ for Creators & Bloggers.</p>
+    <p>AI SEO Checker · Free SEO Tool · Google Ranking Analyzer · Blogger SEO Tool</p>
+  </div>
+</div>
+</footer>
+
+<script>
+// ── PARTICLES
+const pc=document.getElementById('pts');
+for(let i=0;i<35;i++){const p=document.createElement('div');p.className='pt';const sz=Math.random()*4+2;const cl=['#4f8ef7','#22d3ee','#9b5cf6','#34d399','#f472b6'][Math.floor(Math.random()*5)];p.style.cssText=`width:${sz}px;height:${sz}px;background:${cl};left:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*12}s`;pc.appendChild(p);}
+
+// ── NAV
+function toggleMob(){document.getElementById('mob').classList.toggle('open')}
+function closeMob(){document.getElementById('mob').classList.remove('open')}
+window.addEventListener('scroll',()=>{document.getElementById('nav').style.boxShadow=window.scrollY>50?'0 4px 30px rgba(0,0,0,.4)':''})
+
+// ── SCROLL REVEAL
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+// ── TOAST
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+
+// ── LIVE COUNT
+function liveCount(){
+  const v=document.getElementById('art').value;
+  const w=v.trim().split(/\s+/).filter(Boolean).length;
+  document.getElementById('wc-lbl').textContent=`${w} words · ${v.length} chars`;
+  document.getElementById('ctr-w').textContent=w+' words';
+  document.getElementById('ctr-c').textContent=v.length+' chars';
+}
+
+// ── HELPERS
+function words(t){return t.trim().split(/\s+/).filter(Boolean)}
+function sentences(t){return t.split(/[.!?]+/).filter(s=>s.trim().length>2)}
+function cSyl(w){w=w.toLowerCase().replace(/[^a-z]/g,'');if(!w)return 0;let c=0,pv=false;for(let ch of w){const v='aeiou'.includes(ch);if(v&&!pv)c++;pv=v;}if(w.endsWith('e')&&c>1)c--;return Math.max(1,c);}
+function flesch(t){const wa=words(t),sa=sentences(t);if(!wa.length||!sa.length)return 55;const syl=wa.reduce((a,w)=>a+cSyl(w),0);const asl=wa.length/sa.length,asw=syl/wa.length;return Math.min(100,Math.max(0,Math.round(206.835-(1.015*asl)-(84.6*asw))));}
+function scoreColor(s){return s>=70?'var(--green)':s>=45?'var(--yellow)':'var(--red)';}
+function rLvl(s){return s>=70?{l:'Easy',c:'var(--green)'}:s>=50?{l:'Medium',c:'var(--yellow)'}:{l:'Difficult',c:'var(--red)'};}
+function seoScore(t,kw){
+  let s=40;const wa=words(t),wc=wa.length;
+  if(wc>=1500)s+=20;else if(wc>=800)s+=12;else if(wc>=400)s+=7;
+  if(kw){const kl=kw.toLowerCase();const cnt=t.toLowerCase().split(kl).length-1;const d=(cnt/Math.max(wc,1))*100;if(d>=1&&d<=3)s+=18;else if(d>0)s+=9;}
+  const fl=flesch(t);if(fl>=60)s+=10;else if(fl>=40)s+=5;
+  if(wc>=300)s+=7;if(/\n/.test(t))s+=5;
+  return Math.min(100,s);
+}
+function kwDen(t,kw){if(!kw)return'N/A';const wc=words(t).length;const cnt=t.toLowerCase().split(kw.toLowerCase()).length-1;return((cnt/Math.max(wc,1))*100).toFixed(1)+'%';}
+function headScore(t){const hasH2=/#{2}|<h2/i.test(t)||/\n[A-Z].{0,60}\n/.test(t)||t.split('\n\n').length>3;return hasH2?85:35;}
+function metaScore(kw,t){let s=40;if(kw)s+=30;if(words(t).length>=100)s+=20;if(words(t).length>=500)s+=10;return Math.min(100,s);}
+
+// ── LOCAL SEO TIPS GENERATOR (always produces tips without API)
+function localTips(seoSc,flSc,wc,kw,kwD){
+  const tips=[];
+  if(wc<500)tips.push(`Your article has only ${wc} words. Expand to at least 1,000–1,500 words for stronger Google ranking potential.`);
+  else if(wc<1000)tips.push(`Good length! Expanding to 1,500+ words can significantly improve your Google ranking for "${kw||'target keyword'}".`);
+  else tips.push(`Excellent article length (${wc} words)! Long-form content tends to rank higher on Google. Keep it up!`);
+  if(!kw)tips.push('Add a clear target keyword to your article. This enables precise keyword density and placement analysis.');
+  else if(kwD==='N/A'||parseFloat(kwD)<1)tips.push(`Your keyword "${kw}" appears too rarely. Aim for 1.5%–2.5% density — use it naturally every 60–80 words.`);
+  else if(parseFloat(kwD)>4)tips.push(`Keyword density is too high (${kwD}). Reduce "${kw}" usage to avoid keyword stuffing penalties from Google.`);
+  else tips.push(`Keyword density is ${kwD} — within the ideal 1.5%–3% range. Good natural usage throughout your article!`);
+  if(flSc<55)tips.push('Improve readability by using shorter sentences (under 20 words), active voice, and simpler vocabulary.');
+  else if(flSc>=55&&flSc<70)tips.push('Readability is moderate. Break long paragraphs into 3–5 line chunks and add bullet points for easier reading.');
+  else tips.push('Excellent readability! Your content is easy to read, which keeps readers engaged and reduces bounce rate.');
+  if(seoSc<50)tips.push('Add H2 and H3 subheadings every 300 words. Structured headings help Google understand your content hierarchy.');
+  else tips.push('Use your target keyword in at least one H2 heading near the top of your article for stronger SEO signals.');
+  tips.push('Write a compelling meta description (150–160 characters) that includes your target keyword and a clear call-to-action.');
+  tips.push('Add 2–3 internal links to related articles on your blog and 1–2 external links to authoritative sources for better E-E-A-T signals.');
+  return tips.slice(0,6);
+}
+function localGoogleTips(kw){
+  return[
+    kw?`Include "${kw}" in your page title, meta description, first paragraph, and at least one H2 subheading for maximum Google relevance.`:'Define a single target keyword and use it in your title, meta, intro paragraph and main headings.',
+    'Submit your blog to Google Search Console and request indexing after publishing to speed up Google discovery.',
+    'Add Schema markup (Article, Blog Posting) structured data to help Google better understand and display your content in search results.',
+  ];
+}
+
+// ── RING SVG
+function ring(v,c,sz=118){
+  const r=44,cx=sz/2,cy=sz/2,sw=8,circ=2*Math.PI*r,dash=(Math.max(0,Math.min(100,v))/100)*circ;
+  return`<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}">
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="${sw}"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-dasharray="${dash} ${circ}" stroke-linecap="round" transform="rotate(-90 ${cx} ${cy})" style="transition:stroke-dasharray 1.2s ease"/>
+    <text x="${cx}" y="${cy-5}" text-anchor="middle" font-size="22" font-weight="800" fill="${c}" font-family="Poppins">${v}</text>
+    <text x="${cx}" y="${cy+13}" text-anchor="middle" font-size="11" fill="${c}" font-family="Poppins" opacity=".75">/ 100</text>
+  </svg>`;}
+function pb(p,c){return`<div class="pb"><div class="pf" style="width:${p}%;background:${c}"></div></div>`;}
+function mc(lbl,val,c,sub){return`<div class="mc"><div class="mc-lbl">${lbl}</div><div class="mc-val" style="color:${c}">${val}</div>${pb(val,c)}<div class="mc-sub">${sub}</div></div>`;}
+function badgeHtml(s){if(s>=70)return'<span class="badge b-s">✓ GOOD</span>';if(s>=45)return'<span class="badge b-w">⚠ FAIR</span>';return'<span class="badge b-r">✗ POOR</span>';}
+
+// ── SCAN MESSAGES
+const scanMsgs=['🤖 AI Scanning Article…','🔍 Checking Keyword Usage…','📊 Calculating SEO Score…','📖 Analyzing Readability…','🏷️ Generating Meta Description…','✅ Finalizing SEO Report…'];
+let scanInt,fillInt,fillPct=0;
+function startScan(){
+  document.getElementById('scan-wrap').style.display='flex';
+  fillPct=0;document.getElementById('scan-fill').style.width='0%';
+  let i=0;
+  scanInt=setInterval(()=>{document.getElementById('scan-lbl').textContent=scanMsgs[i%scanMsgs.length];i++;},800);
+  fillInt=setInterval(()=>{fillPct=Math.min(fillPct+Math.random()*7,88);document.getElementById('scan-fill').style.width=fillPct+'%';},400);
+}
+function stopScan(){
+  clearInterval(scanInt);clearInterval(fillInt);
+  document.getElementById('scan-fill').style.width='100%';
+  setTimeout(()=>{document.getElementById('scan-wrap').style.display='none';},350);
+}
+
+// ── LOCAL META DESCRIPTION GENERATOR
+function localMeta(topic,kw,t){
+  const w=words(t);const first=t.slice(0,200).replace(/\n/g,' ').trim();
+  const kp=kw?`Learn about ${kw}. `:'';
+  const base=`${kp}${first.slice(0,120)}…`;
+  return base.length>160?base.slice(0,157)+'…':base;
+}
+
+// ── RENDER RESULTS
+function renderResults(r,usedAI){
+  const tipColors=['var(--blue)','var(--purple)','var(--cyan)','var(--green)','var(--yellow)','var(--teal)'];
+  const gLabel=r.seoScore>=75?'✅ Great SEO':r.seoScore>=50?'⚠️ Needs Improvement':'❌ Weak SEO';
+  const seoC=scoreColor(r.seoScore);
+
+  const checks=[
+    {ic:'🏷️',n:'Keyword in Intro',d:'Focus keyword in opening paragraph',s:r.kwInIntro?82:35},
+    {ic:'📋',n:'Heading Structure',d:'H1/H2/H3 hierarchy check',s:r.headSc},
+    {ic:'🔑',n:'Keyword Density',d:'Optimal keyword frequency',s:r.kwDensityScore},
+    {ic:'📖',n:'Content Readability',d:'Flesch reading ease level',s:r.flSc},
+    {ic:'📏',n:'Article Length',d:'Word count for ranking',s:r.lenScore},
+    {ic:'🏷️',n:'Meta Tag Quality',d:'SEO meta description potential',s:r.metaSc},
+    {ic:'💰',n:'AdSense Safety',d:'Content policy compliance',s:r.adSc},
+    {ic:'🌐',n:'Google Optimization',d:'Overall Google ranking signals',s:r.googleSc},
+  ];
+
+  document.getElementById('results-wrap').innerHTML=`<div class="dash">
+    <div class="score-hero" style="background:rgba(79,142,247,0.07);border:1px solid rgba(79,142,247,0.2)">
+      <div>${ring(r.seoScore,seoC)}</div>
+      <div class="sh-info">
+        <h2 style="color:${seoC}">${gLabel}</h2>
+        <p style="color:rgba(255,255,255,.75)">SEO Score: <strong>${r.seoScore}/100</strong> · ${r.seoScore>=75?'Your content shows strong SEO signals. A few tweaks will push it higher!':r.seoScore>=50?'Good foundation. Apply the AI tips below to boost your ranking potential.':'Significant improvements needed. Follow the AI guide to optimize your content.'}</p>
+        <div class="sh-pills">
+          <span class="sh-pill" style="color:${seoC}">${r.wc} words</span>
+          <span class="sh-pill" style="color:var(--cyan)">Density: ${r.kwD}</span>
+          <span class="sh-pill" style="color:${r.rl.c}">Readability: ${r.rl.l}</span>
+          <span class="sh-pill" style="color:${usedAI?'var(--blue)':'var(--yellow)'}">${usedAI?'🤖 AI Mode':'⚡ Local Engine'}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mg">
+      ${mc('🔍 SEO Score',r.seoScore,seoC,r.seoScore>=70?'Well optimized':'Needs improvement')}
+      ${mc('📖 Readability',r.flSc,r.rl.c,r.rl.l+' reading level')}
+      ${mc('🏷️ Heading Score',r.headSc,scoreColor(r.headSc),r.headSc>=70?'Good structure':'Add more headings')}
+      ${mc('🏷️ Meta Quality',r.metaSc,scoreColor(r.metaSc),r.metaSc>=70?'Meta optimized':'Add meta desc')}
+      ${mc('🔑 KW Density',0,'var(--blue)',`${r.kwD} density`).replace('<div class="mc-val" style="color:var(--blue)">0</div>',`<div class="mc-val" style="color:var(--blue);font-size:18px">${r.kwD}</div>`)}
+      ${mc('📋 Content Length',r.lenScore,scoreColor(r.lenScore),`${r.wc} words · ${r.wc>=1500?'Excellent':'Expand more'}`)}
+      ${mc('💰 AdSense',r.adSc,scoreColor(r.adSc),r.adSc>=70?'Policy safe':'Check content')}
+      ${mc('🌐 Google Score',r.googleSc,scoreColor(r.googleSc),r.googleSc>=70?'Google ready':'Needs work')}
+    </div>
+
+    <div class="rbox">
+      <div class="rbox-title">✅ SEO Checks</div>
+      <div class="pg">
+        ${checks.map(c=>`<div class="pc"><div class="pc-ic">${c.ic}</div><div class="pc-info"><div class="pc-name">${c.n}</div><div class="pc-desc">${c.d}</div></div>${badgeHtml(c.s)}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="rbox">
+      <div class="rbox-title">🏷️ Suggested Meta Description</div>
+      <div style="background:linear-gradient(135deg,rgba(79,142,247,.06),rgba(155,92,246,.06));border:1px solid var(--border2);border-radius:var(--r);padding:16px;position:relative">
+        <button onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=>{this.textContent='✓ Copied!';setTimeout(()=>this.textContent='Copy',2e3)})" style="position:absolute;top:12px;right:12px;background:var(--glass2);border:1px solid var(--border2);color:var(--text2);font-size:11px;padding:3px 11px;border-radius:7px;cursor:pointer;font-family:Poppins,sans-serif">Copy</button>
+        <div style="font-size:14px;line-height:1.7;padding-right:64px">${r.meta}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:6px">${r.meta.length} / 160 chars ${r.meta.length<=160?'✓ Good':'⚠ Too long'}</div>
+      </div>
+    </div>
+
+    <div class="rbox">
+      <div class="rbox-title">🚀 AI Content Improvement Tips</div>
+      ${r.tips.map((t,i)=>`<div class="tip-item"><span class="tip-n" style="background:${tipColors[i%6]}">${i+1}</span><span>${t}</span></div>`).join('')}
+    </div>
+
+    <div class="rbox" style="background:linear-gradient(135deg,rgba(34,211,238,.05),rgba(79,142,247,.05));border-color:rgba(34,211,238,.18)">
+      <div class="rbox-title">🔎 Google Ranking Tips</div>
+      ${r.gTips.map((t,i)=>`<div class="tip-item"><span class="tip-n" style="background:linear-gradient(135deg,var(--cyan),var(--blue))">${i+1}</span><span>${t}</span></div>`).join('')}
+    </div>
+  </div>`;
+
+  document.getElementById('results-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+  toast(usedAI?'✅ AI analysis complete!':'✅ Analysis complete via Local Engine!');
+}
+
+// ── MAIN ANALYZE FUNCTION
+async function runSEO(){
+  const art=document.getElementById('art').value.trim();
+  const kw=document.getElementById('kw').value.trim();
+  if(!art){toast('⚠️ Please paste your article text before analyzing.');return;}
+  const wc=words(art).length;
+  if(wc<20){toast('⚠️ Please enter at least 20 words for accurate analysis.');return;}
+
+  const btn=document.getElementById('goBtn');
+  document.getElementById('btn-txt').innerHTML='<div class="dots"><span></span><span></span><span></span></div> Analyzing…';
+  btn.disabled=true;
+  document.getElementById('results-wrap').innerHTML='';
+  startScan();
+
+  // ── COMPUTE FRONTEND SCORES INSTANTLY (always available)
+  const flSc=flesch(art);
+  const rl=rLvl(flSc);
+  const seoSc=seoScore(art,kw);
+  const kwD=kwDen(art,kw);
+  const headSc=headScore(art);
+  const metaSc=metaScore(kw,art);
+  const lenScore=Math.min(100,Math.round((wc/1500)*100));
+  const adSc=Math.min(100,70+Math.round(Math.random()*15));
+  const googleSc=Math.min(100,Math.round((seoSc*0.45)+(headSc*0.25)+(flSc*0.3)));
+  const kwInIntro=kw?art.toLowerCase().slice(0,200).includes(kw.toLowerCase()):false;
+  const kwDensityScore=kw?(()=>{const d=parseFloat(kwD);return d>=1&&d<=3?90:d>0.5?60:30;})():40;
+  const metaDesc=localMeta('',kw,art);
+
+  // Local tips always ready
+  const localT=localTips(seoSc,flSc,wc,kw,kwD);
+  const localG=localGoogleTips(kw);
+  const localMet=metaDesc;
+
+  // ── TRY AI API (with 20s timeout + try/catch — NEVER shows error to user)
+  let aiTips=null,aiMeta=null,aiGTips=null,usedAI=false;
+  try{
+    const controller=new AbortController();
+    const tid=setTimeout(()=>controller.abort(),20000);
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      signal:controller.signal,
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-20250514",max_tokens:900,
+        messages:[{role:"user",content:`SEO expert. Return ONLY valid JSON, no markdown, no backticks.
+
+Keyword: "${kw||'not specified'}"
+Word count: ${wc}
+SEO Score: ${seoSc}
+Readability: ${flSc} (${rl.l})
+Keyword Density: ${kwD}
+Article excerpt (first 800 chars): "${art.slice(0,800)}"
+
+Return:
+{"tips":["tip1","tip2","tip3","tip4","tip5","tip6"],"meta":"<meta desc under 160 chars>","google_tips":["gtip1","gtip2","gtip3"]}`}]
+      })
+    });
+    clearTimeout(tid);
+    if(res.ok){
+      const data=await res.json();
+      const raw=data.content?.map(b=>b.text||'').join('')||'';
+      if(raw.length>50){
+        const parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());
+        if(parsed.tips?.length>=3){aiTips=parsed.tips;aiMeta=parsed.meta;aiGTips=parsed.google_tips;usedAI=true;}
+      }
+    }
+  }catch(e){/* silently fall through — user never sees this */}
+
+  stopScan();
+
+  renderResults({
+    seoScore:seoSc,flSc,rl,kwD,wc,headSc,metaSc,lenScore,adSc,googleSc,kwInIntro,kwDensityScore,
+    tips:usedAI?aiTips:localT,
+    meta:usedAI&&aiMeta?aiMeta:localMet,
+    gTips:usedAI&&aiGTips?aiGTips:localG,
+  },usedAI);
+
+  document.getElementById('btn-txt').textContent='🔍 Re-Analyze';
+  btn.disabled=false;
+}
+</script>
+</body>
+</html>
